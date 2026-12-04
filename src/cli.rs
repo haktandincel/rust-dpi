@@ -7,8 +7,9 @@ use clap::{Parser, Subcommand};
     about = "Rust tabanlı Windows ağ analiz aracı"
 )]
 pub struct Args {
+    /// Without a command (e.g. double-clicking the exe) the engine starts.
     #[command(subcommand)]
-    pub command: Commands,
+    pub command: Option<Commands>,
 }
 
 #[derive(Subcommand)]
