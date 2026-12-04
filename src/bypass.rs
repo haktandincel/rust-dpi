@@ -213,6 +213,7 @@ fn internet_checksum(data: &[u8]) -> u16 {
     !(sum as u16)
 }
 
+#[cfg(test)]
 /// Minimal TLS 1.2 ClientHello carrying `host` in the SNI extension.
 fn client_hello(host: &str) -> Vec<u8> {
     let name = host.as_bytes();
