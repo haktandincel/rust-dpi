@@ -32,10 +32,26 @@ struct WinDivert {
     handle: Handle,
 }
 
-pub fn start(fake_ttl: u8) -> Result<()> {
-    let dll_path = PathBuf::from(env!("CARGO_MANIFEST_DIR"))
+/// Finds WinDivert.dll: first in `driver/` next to the exe (release layout),
+/// then in the project's `driver/` folder (cargo run).
+fn windivert_dll() -> PathBuf {
+    if let Some(dir) = std::env::current_exe()
+        .ok()
+        .and_then(|exe| exe.parent().map(PathBuf::from))
+    {
+        let beside_exe = dir.join("driver").join("WinDivert.dll");
+        if beside_exe.exists() {
+            return beside_exe;
+        }
+    }
+
+    PathBuf::from(env!("CARGO_MANIFEST_DIR"))
         .join("driver")
-        .join("WinDivert.dll");
+        .join("WinDivert.dll")
+}
+
+pub fn start(fake_ttl: u8) -> Result<()> {
+    let dll_path = windivert_dll();
 
     let library = unsafe { Library::new(&dll_path) }
         .context("WinDivert DLL yüklenemedi")?;
