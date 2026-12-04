@@ -1,8 +1,8 @@
 
+mod bypass;
 mod cli;
 mod config;
 mod engine;
-mod packet;
 
 use anyhow::Result;
 use clap::Parser;
@@ -18,9 +18,9 @@ fn main() -> Result<()> {
     info!("RustDPI başlatılıyor...");
 
     match args.command {
-        cli::Commands::Start => {
+        cli::Commands::Start { fake_ttl } => {
             println!("RustDPI motoru başlatılıyor...");
-            engine::start()?;
+            engine::start(fake_ttl)?;
         }
         cli::Commands::Stop => {
             println!("RustDPI durdurma isteği alındı.");
